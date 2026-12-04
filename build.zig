@@ -237,6 +237,8 @@ fn addWasmFrom(b: *std.Build, yuku: *std.Build, name: []const u8) *std.Build.Ste
     }) });
     wasm.entry = .disabled;
     wasm.rdynamic = true;
+    wasm.import_memory = true;
+    wasm.initial_memory = 16 * 1024 * 1024;
     wasm.stack_size = 4 * 1024 * 1024;
     return wasm;
 }
